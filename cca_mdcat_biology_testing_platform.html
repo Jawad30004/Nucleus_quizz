@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CCA - MDCAT Biology Online Portal | Sir Jawad</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brandDark: '#0B132B',
+                        brandNavy: '#1C2541',
+                        brandBlue: '#3A506B',
+                        brandCyan: '#06B6D4',
+                        brandLightBg: '#F8FAFC',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        .luxury-gradient {
+            background: radial-gradient(circle at top right, #1e293b, #0f172a, #020617);
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card-light {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #2563EB;
+            border-radius: 4px;
+        }
+        /* Glowing effects */
+        .neon-border:focus-within {
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.5);
+            border-color: #06B6D4;
+        }
+        .glow-btn {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .glow-btn::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(6,182,212,0.3) 0%, transparent 70%);
+            transform: translate(-50%, -50%) scale(0);
+            transition: transform 0.5s ease;
+            pointer-events: none;
+        }
+        .glow-btn:hover::after {
+            transform: translate(-50%, -50%) scale(1);
+        }
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+        /* Anti-Copy Styles */
+        .no-select {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+        /* Print Styles for Certificate */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #printable-certificate, #printable-certificate * {
+                visibility: visible;
+            }
+            #printable-certificate {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                border: none;
+                box-shadow: none;
+                background: white !important;
+                color: black !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="luxury-gradient text-slate-100 min-h-screen flex flex-col justify-between overflow-x-hidden no-select">
+
+    <!-- Glowing Background Particles -->
+    <canvas id="particleCanvas" class="fixed top-0 left-0 w-full h-full -z-10 pointer-events-none opacity-40"></canvas>
+
+    <!-- Header Navigation -->
+    <header class="w-full border-b border-slate-800/80 bg-slate-900/50 backdrop-blur-md sticky top-0 z-40 px-4 py-3 transition-all duration-300 no-print dark:border-slate-800/80 light:border-slate-200/80 light:bg-white/80">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <!-- Academic Professional Logo -->
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-500 to-blue-600 flex items-center justify-center font-bold text-white shadow-lg shadow-cyan-500/20">
+                    <span class="font-extrabold text-xl tracking-tighter">C</span>
+                    <span class="font-extrabold text-xl tracking-tighter -ml-0.5">C</span>
+                    <span class="font-extrabold text-xs text-cyan-200 ml-0.5">A</span>
+                </div>
+                <div>
+                    <span class="font-black text-xl tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 font-sans">CCA ACADEMY</span>
+                    <p class="text-[10px] text-slate-400 font-medium tracking-widest uppercase -mt-1 light:text-slate-500 font-sans">Premium MDCAT Preparation</p>
+                </div>
+            </div>
+
+            <!-- Instructor & Portal Info -->
+            <div class="hidden md:flex flex-col items-end">
+                <span class="text-sm font-semibold text-slate-200 light:text-slate-800">MDCAT Biology Portal</span>
+                <span class="text-xs text-cyan-400 font-semibold light:text-blue-600">Instructor: Sir Jawad</span>
+            </div>
+
+            <!-- Header Controls -->
+            <div class="flex items-center space-x-3">
+                <!-- Theme Toggle -->
+                <button id="themeToggleBtn" onclick="toggleTheme()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors light:bg-slate-100 light:hover:bg-slate-200 light:text-slate-700" title="Toggle Theme">
+                    <svg id="themeIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M14 12a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                </button>
+                <!-- Audio Feedback Toggle -->
+                <button id="soundToggleBtn" onclick="toggleSound()" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors light:bg-slate-100 light:hover:bg-slate-200 light:text-slate-700" title="Toggle Sound">
+                    <svg id="soundIcon" xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow flex items-center justify-center p-4 max-w-7xl w-full mx-auto relative z-10 no-print">
+
+        <!-- SCREEN 1: WELCOME SCREEN -->
+        <section id="welcomeScreen" class="w-full max-w-2xl px-6 py-10 rounded-2xl glass-card transition-all duration-500 transform scale-100 opacity-100 shadow-2xl space-y-8">
+            <div class="text-center space-y-4">
+                <div class="mx-auto w-20 h-20 rounded-2xl bg-gradient-to-tr from-cyan-400 to-blue-600 flex items-center justify-center shadow-xl shadow-cyan-500/20 floating-element">
+                    <span class="font-black text-4xl text-white tracking-tighter">CCA</span>
+                </div>
+                <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight text-white dark:text-white light:text-slate-900 font-sans">
+                    CAPITAL COACHING ACADEMY
+                </h1>
+                <p class="text-lg text-cyan-400 font-bold tracking-wide uppercase light:text-blue-600">
+                    MDCAT biology test series
+                </p>
+                <div class="inline-block py-1 px-4 rounded-full bg-slate-800/60 border border-slate-700/50 text-xs text-slate-300 light:bg-slate-100 light:text-slate-700 light:border-slate-300">
+                    Syllabus: <span class="text-cyan-400 font-semibold light:text-blue-600">The Nucleus, Nuclear Envelope, Lamina &amp; Nucleoplasm</span>
+                </div>
+            </div>
+
+            <!-- Instructor Banner Card -->
+            <div class="bg-gradient-to-r from-blue-900/40 to-cyan-900/40 border border-cyan-800/40 rounded-xl p-4 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-full bg-cyan-500 flex items-center justify-center font-bold text-white shadow-md">
+                        SJ
+                    </div>
+                    <div>
+                        <h4 class="text-sm font-bold text-white">Sir Jawad</h4>
+                        <p class="text-xs text-slate-300">  Microbiologist </p>
+                    </div>
+                </div>
+                <div class="text-right">
+                    <span class="text-xs bg-cyan-500/20 text-cyan-300 px-2.5 py-1 rounded-full font-semibold">30 Conceptual MCQs</span>
+                </div>
+            </div>
+
+            <!-- Student Registration Form -->
+            <form id="startForm" onsubmit="event.preventDefault(); startQuiz();" class="space-y-4 pt-4">
+                <div class="space-y-1">
+                    <label for="studentName" class="block text-xs font-semibold text-slate-300 uppercase tracking-widest light:text-slate-600">Student Full Name <span class="text-red-500">*</span></label>
+                    <input type="text" id="studentName" required placeholder="Enter your full name" 
+                           class="w-full px-4 py-3 bg-slate-800/80 border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-400 text-white transition-all neon-border light:bg-white light:text-slate-900 light:border-slate-300">
+                </div>
+                <div class="space-y-1">
+                    <label for="fatherName" class="block text-xs font-semibold text-slate-300 uppercase tracking-widest light:text-slate-600">Father's Name <span class="text-red-500">*</span></label>
+                    <input type="text" id="fatherName" required placeholder="Enter your father's name" 
+                           class="w-full px-4 py-3 bg-slate-800/80 border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-cyan-400 text-white transition-all neon-border light:bg-white light:text-slate-900 light:border-slate-300">
+                </div>
+
+                <div class="pt-4">
+                    <button type="submit" class="w-full py-4 bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-bold rounded-xl shadow-lg shadow-cyan-500/20 transform hover:-translate-y-0.5 active:translate-y-0 transition-all glow-btn flex items-center justify-center space-x-2">
+                        <span>Begin MDCAT Quiz</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- SCREEN 2: QUIZ INTERFACE (HIDDEN INITIALLY) -->
+        <section id="quizScreen" class="hidden w-full max-w-5xl grid grid-cols-1 lg:grid-cols-4 gap-6 relative">
+            
+            <!-- Left 3 Columns: Main Question Area -->
+            <div class="lg:col-span-3 space-y-4">
+                <!-- Live Progress Header -->
+                <div class="glass-card rounded-xl p-4 flex items-center justify-between light:bg-white">
+                    <div class="flex items-center space-x-3">
+                        <span class="text-xs font-semibold bg-cyan-500/20 text-cyan-400 px-3 py-1 rounded-full light:bg-blue-100 light:text-blue-700">Question <span id="currentQuestionNumber">1</span> of 30</span>
+                        <div class="h-2 w-32 bg-slate-800 rounded-full overflow-hidden light:bg-slate-200">
+                            <div id="quizProgressBar" class="h-full bg-cyan-400 transition-all duration-300" style="width: 3.33%"></div>
+                        </div>
+                    </div>
+                    <!-- Countdown Timer Block -->
+                    <div class="flex items-center space-x-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-cyan-400 animate-pulse light:text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                        <span id="timerDisplay" class="font-mono text-lg font-bold text-slate-100 tracking-wider bg-slate-800/80 px-3 py-1 rounded-lg border border-slate-700 light:bg-slate-100 light:text-slate-800 light:border-slate-200">25:00</span>
+                    </div>
+                </div>
+
+                <!-- Dynamic Question Card -->
+                <div class="glass-card rounded-2xl p-6 md:p-8 shadow-xl space-y-6 transition-all duration-300 transform light:bg-white" id="questionCard">
+                    <!-- Category / Topic Badge -->
+                    <div class="flex justify-between items-center border-b border-slate-800/80 pb-4 light:border-slate-200">
+                        <span id="questionTopic" class="text-xs font-bold tracking-widest text-cyan-400 uppercase light:text-blue-600">Nuclear Envelope Structure</span>
+                        <span class="text-xs text-slate-400">Conceptual MDCAT</span>
+                    </div>
+
+                    <!-- Question Body -->
+                    <div class="space-y-4">
+                        <h2 id="questionText" class="text-lg md:text-xl font-bold text-slate-100 leading-relaxed light:text-slate-900">
+                            Loading question...
+                        </h2>
+                    </div>
+
+                    <!-- Interactive Options Grid (A, B, C, D) -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2" id="optionsContainer">
+                        <!-- Options injected dynamically by JS -->
+                    </div>
+                </div>
+
+                <!-- Control Buttons Footer -->
+                <div class="flex items-center justify-between pt-2">
+                    <button id="prevBtn" onclick="prevQuestion()" class="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold transition-all border border-slate-700 flex items-center space-x-2 light:bg-white light:text-slate-800 light:border-slate-200 light:hover:bg-slate-50 disabled:opacity-50">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd" />
+                        </svg>
+                        <span>Previous</span>
+                    </button>
+                    
+                    <button id="skipBtn" onclick="skipQuestion()" class="px-6 py-3 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 font-semibold transition-all border border-amber-500/20">
+                        Skip / Mark Later
+                    </button>
+
+                    <button id="nextBtn" onclick="nextQuestion()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-semibold transition-all flex items-center space-x-2">
+                        <span>Next Question</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Column: Question Navigator Palette & Student Card -->
+            <div class="lg:col-span-1 space-y-4">
+                <!-- Quick Student Summary -->
+                <div class="glass-card rounded-xl p-4 space-y-2 light:bg-white">
+                    <p class="text-xs font-semibold text-slate-400 tracking-wider uppercase">Active Candidate</p>
+                    <h3 id="displayStudentName" class="text-base font-bold text-white light:text-slate-800">Student Name</h3>
+                    <p id="displayFatherName" class="text-xs text-slate-300 light:text-slate-600">Father: Father Name</p>
+                </div>
+
+                <!-- Navigation Grid Card -->
+                <div class="glass-card rounded-xl p-4 space-y-4 light:bg-white">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-slate-300 uppercase tracking-widest light:text-slate-800">MCQ Map</span>
+                        <span class="text-[10px] text-cyan-400 font-semibold">CCA Standard</span>
+                    </div>
+
+                    <!-- Grid of 30 Buttons -->
+                    <div class="grid grid-cols-5 gap-2" id="navigatorGrid">
+                        <!-- Instantiated by JS -->
+                    </div>
+
+                    <!-- Legend -->
+                    <div class="border-t border-slate-800/80 pt-3 grid grid-cols-2 gap-2 text-[10px] text-slate-400 light:border-slate-200">
+                        <div class="flex items-center space-x-1.5">
+                            <span class="w-3 h-3 rounded-sm bg-gradient-to-tr from-cyan-500 to-blue-600 block"></span>
+                            <span>Answered</span>
+                        </div>
+                        <div class="flex items-center space-x-1.5">
+                            <span class="w-3 h-3 rounded-sm bg-slate-800 border border-slate-700 block light:bg-slate-100 light:border-slate-300"></span>
+                            <span>Unvisited</span>
+                        </div>
+                        <div class="flex items-center space-x-1.5">
+                            <span class="w-3 h-3 rounded-sm bg-amber-500/20 border border-amber-500/40 block"></span>
+                            <span>Skipped</span>
+                        </div>
+                        <div class="flex items-center space-x-1.5">
+                            <span class="w-3 h-3 rounded-sm bg-cyan-400/10 border border-cyan-400 animate-pulse block"></span>
+                            <span>Current</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Immediate Submit Button -->
+                <button onclick="confirmSubmit()" class="w-full py-3 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl shadow-lg transition-all flex items-center justify-center space-x-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                        <path fill-rule="evenodd" d="M3 3a1 1 0 011-1h12a1 1 0 011 1v3a1 1 0 01-.293.707L12 11.414V15a1 1 0 01-.293.707l-2 2A1 1 0 018 17v-5.586L3.293 6.707A1 1 0 013 6V3z" clip-rule="evenodd" />
+                    </svg>
+                    <span>Finish &amp; Submit Portal</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- SCREEN 3: RESULTS & FULL REVIEW (HIDDEN INITIALLY) -->
+        <section id="resultsScreen" class="hidden w-full max-w-5xl space-y-8">
+            <!-- Premium Summary Dashboard Header -->
+            <div class="glass-card rounded-2xl p-6 md:p-8 space-y-6 shadow-2xl relative overflow-hidden light:bg-white">
+                <div class="absolute top-0 right-0 w-64 h-64 bg-cyan-500/10 rounded-full filter blur-3xl -z-10"></div>
+                
+                <div class="flex flex-col md:flex-row items-center justify-between border-b border-slate-800/80 pb-6 gap-4 light:border-slate-200">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-16 h-16 rounded-xl bg-gradient-to-tr from-cyan-400 to-blue-600 flex items-center justify-center font-extrabold text-white text-2xl shadow-lg">
+                            CCA
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-black text-white light:text-slate-900">MDCAT biology Report Card</h2>
+                            <p class="text-xs text-slate-400 light:text-slate-500">Subject Specialist: Sir Jawad &bull; CCA Campus</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <button onclick="window.print()" class="px-5 py-2.5 bg-cyan-600 hover:bg-cyan-500 text-white font-semibold rounded-xl flex items-center space-x-2 transition-all shadow-md">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            <span>Download Official PDF</span>
+                        </button>
+                        <button onclick="location.reload()" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold rounded-xl border border-slate-700 transition-all light:bg-slate-100 light:text-slate-800 light:border-slate-300">
+                            Retake Quiz
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Personal Information Segment -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-800/50 p-4 rounded-xl text-sm border border-slate-800 light:bg-slate-50 light:border-slate-200 light:text-slate-800">
+                    <div><span class="text-slate-400 font-semibold uppercase text-xs">Student:</span> <strong id="resStudentName" class="text-white light:text-slate-900">Name</strong></div>
+                    <div><span class="text-slate-400 font-semibold uppercase text-xs">Father's Name:</span> <strong id="resFatherName" class="text-white light:text-slate-900">Father</strong></div>
+                    <div><span class="text-slate-400 font-semibold uppercase text-xs">Date of Attempt:</span> <strong id="resDate" class="text-white light:text-slate-900">Date</strong></div>
+                </div>
+
+                <!-- Performance Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 pt-4">
+                    <!-- Score Meter Circular Chart -->
+                    <div class="flex flex-col items-center justify-center p-6 bg-slate-900/40 rounded-xl border border-slate-800/80 light:bg-slate-50 light:border-slate-200">
+                        <div class="relative w-32 h-32 flex items-center justify-center">
+                            <svg class="w-full h-full transform -rotate-90" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="40" stroke="rgba(148, 163, 184, 0.1)" stroke-width="8" fill="transparent"/>
+                                <circle id="scoreCircle" cx="50" cy="50" r="40" stroke="#06B6D4" stroke-width="8" fill="transparent" stroke-dasharray="251.2" stroke-dashoffset="251.2" class="transition-all duration-1000 ease-out"/>
+                            </svg>
+                            <div class="absolute flex flex-col items-center">
+                                <span id="resPercentage" class="text-2xl font-black text-white light:text-slate-900">0%</span>
+                                <span class="text-[10px] text-slate-400 uppercase tracking-widest">Aggregate</span>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-4 text-center">Score: <strong id="obtainedMarks" class="text-white light:text-slate-900">0</strong> / 30</p>
+                    </div>
+
+                    <!-- Details Stats cards -->
+                    <div class="md:col-span-3 grid grid-cols-3 gap-4">
+                        <div class="p-4 bg-green-500/10 border border-green-500/20 rounded-xl flex flex-col justify-between">
+                            <span class="text-xs font-semibold text-green-400 uppercase tracking-wider">Correct</span>
+                            <span id="resCorrect" class="text-3xl font-bold text-white tracking-tight light:text-green-700">0</span>
+                            <span class="text-[10px] text-slate-400">Excellent retention</span>
+                        </div>
+                        <div class="p-4 bg-red-500/10 border border-red-500/20 rounded-xl flex flex-col justify-between">
+                            <span class="text-xs font-semibold text-red-400 uppercase tracking-wider">Incorrect</span>
+                            <span id="resWrong" class="text-3xl font-bold text-white tracking-tight light:text-red-700">0</span>
+                            <span class="text-[10px] text-slate-400">Areas for review</span>
+                        </div>
+                        <div class="p-4 bg-amber-500/10 border border-amber-500/20 rounded-xl flex flex-col justify-between">
+                            <span class="text-xs font-semibold text-amber-400 uppercase tracking-wider">Skipped</span>
+                            <span id="resSkipped" class="text-3xl font-bold text-white tracking-tight light:text-amber-700">0</span>
+                            <span class="text-[10px] text-slate-400">Not attempted</span>
+                        </div>
+
+                        <!-- Full analytics assessment card -->
+                        <div class="col-span-3 p-4 bg-gradient-to-r from-blue-900/20 to-cyan-900/20 border border-cyan-800/30 rounded-xl flex items-center justify-between">
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-100 light:text-slate-900">System Verdict:</h4>
+                                <p id="verdictText" class="text-xs text-slate-400 light:text-slate-600">Loading analysis...</p>
+                            </div>
+                            <div class="px-4 py-2 rounded-lg bg-cyan-500/20 text-cyan-300 text-xs font-bold uppercase tracking-widest light:bg-blue-100 light:text-blue-700" id="badgeDisplay">
+                                PASS
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Question Review Section -->
+            <div class="space-y-6">
+                <h3 class="text-xl font-bold text-white border-b border-slate-800/80 pb-3 light:text-slate-900 light:border-slate-200">
+                    Comprehensive Question &amp; Explanation Review
+                </h3>
+                
+                <div class="space-y-6" id="reviewContainer">
+                    <!-- Question Reviews Injected Dynamically by JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- PRINTABLE PRIVATE REPORT CARD -->
+    <div id="printable-certificate" class="hidden text-black p-10 bg-white border-[12px] border-double border-slate-800 rounded-3xl space-y-8 max-w-4xl mx-auto my-10">
+        <div class="text-center space-y-4">
+            <h1 class="text-3xl font-black tracking-widest text-slate-900">CONCEPT &amp; COMPETENCE ACADEMY</h1>
+            <p class="text-sm tracking-widest font-bold text-cyan-700 uppercase">OFFICIAL MDCAT EXAMINATION PORTAL REPORT SHEET</p>
+            <div class="w-24 h-1 bg-cyan-600 mx-auto"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-6 border-b border-slate-300 pb-6 text-sm">
+            <div>
+                <p class="text-slate-500 font-semibold uppercase text-xs">Candidate Name</p>
+                <p id="printStudentName" class="text-xl font-bold text-slate-900">Name</p>
+            </div>
+            <div>
+                <p class="text-slate-500 font-semibold uppercase text-xs">Father's Name</p>
+                <p id="printFatherName" class="text-xl font-bold text-slate-900">Father Name</p>
+            </div>
+            <div>
+                <p class="text-slate-500 font-semibold uppercase text-xs">Subject / Syllabus</p>
+                <p class="text-base font-bold text-slate-900">Biology: The Nucleus &amp; Core Structures</p>
+            </div>
+            <div>
+                <p class="text-slate-500 font-semibold uppercase text-xs">Instructor</p>
+                <p class="text-base font-bold text-slate-900">Sir Jawad</p>
+            </div>
+        </div>
+
+        <div class="my-8 text-center bg-slate-50 p-6 rounded-xl border border-slate-200 space-y-3">
+            <h3 class="text-lg font-bold text-slate-700 uppercase">Academic Assessment Metric</h3>
+            <div class="grid grid-cols-4 gap-4 text-center">
+                <div class="p-3 bg-white rounded border border-slate-200">
+                    <span class="block text-xs text-slate-500 uppercase">Correct</span>
+                    <strong id="printCorrect" class="text-2xl font-black text-green-600">0</strong>
+                </div>
+                <div class="p-3 bg-white rounded border border-slate-200">
+                    <span class="block text-xs text-slate-500 uppercase">Incorrect</span>
+                    <strong id="printWrong" class="text-2xl font-black text-red-600">0</strong>
+                </div>
+                <div class="p-3 bg-white rounded border border-slate-200">
+                    <span class="block text-xs text-slate-500 uppercase">Unattempted</span>
+                    <strong id="printSkipped" class="text-2xl font-black text-amber-600">0</strong>
+                </div>
+                <div class="p-3 bg-white rounded border border-slate-200">
+                    <span class="block text-xs text-slate-500 uppercase">Score / Percentage</span>
+                    <strong id="printPercentage" class="text-2xl font-black text-cyan-600">0%</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-10 text-sm">
+            <div>
+                <div class="w-40 border-b border-slate-400"></div>
+                <p class="text-slate-500 mt-1">Sir Jawad (Biology Faculty)</p>
+            </div>
+            <div class="text-right">
+                <div class="w-40 border-b border-slate-400 ml-auto"></div>
+                <p class="text-slate-500 mt-1">Director Academics, CCA</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confirm Submit Dialog Overlay -->
+    <div id="confirmSubmitModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="glass-card rounded-2xl p-6 max-w-md w-full text-center space-y-6 light:bg-white border border-red-500/20 shadow-2xl">
+            <div class="mx-auto w-12 h-12 rounded-full bg-red-500/20 text-red-400 flex items-center justify-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+            </div>
+            <div class="space-y-2">
+                <h3 class="text-lg font-bold text-white light:text-slate-900">Complete &amp; Submit Portal?</h3>
+                <p class="text-xs text-slate-400 light:text-slate-500">You have completed <strong id="modalAttemptedCount">0</strong> of 30 questions. Are you ready to end the test and calculate your grade under Sir Jawad?</p>
+            </div>
+            <div class="flex space-x-3">
+                <button onclick="closeSubmitModal()" class="flex-1 py-3 bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold rounded-xl light:bg-slate-100 light:text-slate-800">
+                    Back to Test
+                </button>
+                <button onclick="submitQuiz()" class="flex-1 py-3 bg-red-600 hover:bg-red-500 text-white font-bold rounded-xl shadow-lg">
+                    Yes, Submit Now
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="w-full py-4 border-t border-slate-800/80 text-center text-xs text-slate-500 light:border-slate-200 light:bg-slate-100 no-print">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-2">
+            <span>&copy; 2026 Concept &amp; Competence Academy (CCA). All academic rights reserved.</span>
+            <span>Created for Sir Jawad &bull; MDCAT Biology Portal</span>
+        </div>
+    </footer>
+
+    <!-- JS Logic Core -->
+    <script>
+        // Tricky and conceptual question bank covering basic Nucleus, Envelope, Lamina, and Nucleoplasm.
+        // All heavy structural questions on NPC complex (e.g. rings, baskets, spoke complexes, diameters) are removed and replaced with core biological conceptual counterparts.
+        const questions = [
+            {
+                id: 1,
+                topic: "Nuclear Envelope Components",
+                q: "The nucleus consists of several vital components suspended inside or wrapping it. Which of the following highlights the four main components of the nucleus?",
+                options: [
+                    "Nuclear envelope, nucleolus, ribosomes, nuclear lamina",
+                    "Nuclear envelope, nucleoplasm, nucleoli, chromatin",
+                    "Outer membrane, inner membrane, nuclear matrix, histones",
+                    "Nuclear envelope, karyoplasm, lamin filaments, DNA complexes"
+                ],
+                // Math safe indexing formula: (correctIndex + 13) * 3
+                // correct index 1 (B): (1 + 13) * 3 = 42
+                safeKey: 42, 
+                exp: "The four main constituents composing the eukaryotic nucleus are: (1) Nuclear Envelope, (2) Nucleoplasm, (3) Nucleoli, and (4) Chromatin."
+            },
+            {
+                id: 2,
+                topic: "Nuclear Membrane Thickness",
+                q: "The nuclear envelope is composed of two parallel lipid bilayers. What is the approximate thickness of each of these individual membranes?",
+                options: [
+                    "2 nm",
+                    "6 nm",
+                    "10 nm",
+                    "20 nm"
+                ],
+                // correct index 1 (B): (1 + 13) * 3 = 42
+                safeKey: 42,
+                exp: "Each of the two lipid bilayer membranes that construct the nuclear envelope possesses a physical thickness of 6 nm."
+            },
+            {
+                id: 3,
+                topic: "Lamin Phosphorylation",
+                q: "During which phase of cell division does the phosphorylation of lamin proteins occur, driving the structural disassembly of the nuclear envelope?",
+                options: [
+                    "Prophase",
+                    "Metaphase",
+                    "Anaphase",
+                    "Telophase"
+                ],
+                // correct index 0 (A): (0 + 13) * 3 = 39
+                safeKey: 39,
+                exp: "Phosphorylation of lamins by mitotic kinases causes the nuclear envelope to disassemble during Prophase of mitosis. Dephosphorylation triggers reassembly during Telophase."
+            },
+            {
+                id: 4,
+                topic: "Lamins vs. Laminins",
+                q: "A student preparing for the MDCAT is confused between nuclear lamins and extracellular laminins. Which of the following represents the correct biological distinction?",
+                options: [
+                    "Laminins form the dense structural mesh of the nuclear envelope, while lamins are active ribosomal proteins",
+                    "Nuclear lamins form the structural lamina beneath the inner nuclear membrane, whereas laminins are entirely unrelated extracellular proteins",
+                    "Lamins reside strictly in the nucleolus, while laminins make up the nuclear pore",
+                    "They are synonymous terms for the same exact intermediate filament proteins"
+                ],
+                // correct index 1 (B): (1 + 13) * 3 = 42
+                safeKey: 42,
+                exp: "Lamins compose intermediate filaments forming the nuclear lamina, whereas laminins are completely different extracellular matrix proteins."
+            },
+            {
+                id: 5,
+                topic: "Outer Nuclear Membrane Continuity",
+                q: "The outer nuclear membrane is directly continuous with which cellular organelle, and what structural feature is found on its cytosolic surface?",
+                options: [
+                    "Golgi Apparatus; studded with lysosomal vesicles",
+                    "Endoplasmic Reticulum (ER); studded with ribosomes translating proteins",
+                    "Mitochondria; covered with passive transport channels",
+                    "Lysosome; covered with specialized intermediate filaments"
+                ],
+                // correct index 1 (B): (1 + 13) * 3 = 42
+                safeKey: 42,
+                exp: "The outer nuclear membrane is continuous with the Endoplasmic Reticulum (ER) and features ribosomes translating active proteins on its cytosolic surface."
+            },
+            {
+                id: 6,
+                topic: "Perinuclear Space Properties",
+                q: "The fluid-filled gap located between the inner and outer nuclear membranes is called the perinuclear space. What is its standard width and what is it continuous with?",
+                options: [
+                    "5–10 nm wide; continuous with the cytoplasmic cytosol",
+                    "10–50 nm wide; continuous with the cavity (lumen) of the Endoplasmic Reticulum",
+                    "50–100 nm wide; continuous with the nucleoplasmic matrix",
+                    "100–120 nm wide; completely closed and isolated from all cavities"
+                ],
+                // correct index 1 (B): (1 + 13) * 3 = 42
+                safeKey: 42,
+                exp: "The perinuclear space is 10–50 nm wide and continuous with the lumen (internal cavity) of the rough endoplasmic reticulum."
+            },
+            {
+                id: 7,
+                topic: "Passive Nuclear Diffusion Limit",
+                q: "A globular cytoplasmic protein with a molecular weight of 35 kDa lacks any specific targeting signals. What is its behavior relative to the nuclear pore complex?",
+                options: [
+                    "It cannot cross because only lipids can pass through passive diffusion",
+                    "It can pass freely through passive diffusion because its molecular weight is below the ~40 kDa threshold",
+                    "It must be actively transported inward via Ran-GTP enzymes",
+                    "It will cross only after lamin proteins disassemble the nuclear envelope"
+                ],
+                // correct index 1 (B): (1 + 13) * 3 = 42
+                safeKey: 42,
+                exp: "Small molecules, ions, and proteins of molecular weights below approximately 40 kDa pass freely through nuclear pores by passive diffusion."
+            },
+            {
+                id: 8,
+                topic: "Nuclear Localization Signal (NLS)",
+                q: "For a large protein to be actively imported into the nucleus, it must contain a Nuclear Localization Signal (NLS). This signal is rich in which class of amino acids?",
+                options: [
+                    "Hydrophobic residues such as leucine and isoleucine",
+                    "Acidic residues such as aspartate and glutamate",
+                    "Basic amino acids such as lysine and arginine",
+                    "Sulfur-containing residues such as cysteine and methionine"
+                ],
+                // correct index 2 (C): (2 + 13) * 3 = 45
+                safeKey: 45,
+                exp: "The Nuclear Localization Signal (NLS) is a specific amino acid sequence rich in basic amino acids, particularly lysine and arginine."
+            },
+            {
+                id: 9,
+                topic: "Nuclear Pore Density Variation",
+                q: "The number of nuclear pores varies based on the metabolic activity of the cell. Which of the following pairs correctly demonstrates this contrast?",
+                options: [
+                    "Erythrocyte: 30,000 pores; Egg cell: 3–4 pores",
+                    "Egg cell: ~30,000 pores; Erythrocyte: 3–4 pores",
+                    "Hepatocyte: 100 pores; Egg cell: 2 pores",
+                    "All cells maintain exactly 2,000 pores regardless of activity"
+                ],
+                // correct index 1 (B): (1 + 13) * 3 = 42
+                safeKey: 42,
+                exp: "Metabolically active cells like an egg cell (oocyte) have ~30,000 pores, whereas an inactive erythrocyte (red blood cell precursor) contains only 3–4 pores."
+            },
+            {
+                id: 10,
+                topic: "Active Nuclear Import",
+                q: "What cellular machinery and energy source are utilized during active transport to carry a signal-bearing cargo protein into the nucleus?",
+                options: [
+                    "ATP energy; facilitated by Lamin filament strands",
+                    "GTP energy; facilitated by cytoplasmic Importins",
+                    "NADH energy; facilitated by outer membrane ribosomes",
+                    "Kinase energy; facilitated by karyoplasm nucleoli"
+                ],
+                // correct index 1 (B): (1 + 13) * 3 = 42
+                safeKey: 42,
+                exp: "Active transport through nuclear pores requires energy in the form of GTP and uses specific transport receptors called Importins to carry cargo into the nucleus."
+            },
+            {
+                id: 11,
+                topic: "Active Nuclear Export",
+                q: "Which specialized transport proteins are responsible for binding to nuclear macromolecular cargo and actively moving them out of the nucleus into the cytoplasm?",
+                options: [
+                    "Importins",
+                    "Exportins",
+                    "Ribophorins",
+                    "Lamins"
+                ],
+                // correct index 1 (B): (1 + 13) * 3 = 42
+                safeKey: 42,
+                exp: "Exportins are the nuclear receptor proteins dedicated to recognizing target cargo and moving them out of the nucleoplasm into the cytosol."
+            },
+            {
+                id: 12,
+                topic: "Nucleoplasm Ion Cofactors",
+                q: "The nucleoplasm contains concentrated levels of various ions. Which divalent ion is highly concentrated in the nucleoplasm as a vital cofactor for DNA and RNA polymerases?",
+                options: [
+                    "Ca<sup>2+</sup>",
+                    "Mg<sup>2+</sup>",
+                    "Fe<sup>2+</sup>",
+                    "Zn<sup>2+</sup>"
+                ],
+                // correct index 1 (B): (1 + 13) * 3 = 42
+                safeKey: 42,
+                exp: "Magnesium ions (Mg<sup>2+</sup>) are concentrated inside the nucleoplasm to serve as a critical cofactor for transcription and replication enzymes."
+            },
+            {
+                id: 13,
+                topic: "Nucleoplasm Matrix Definition",
+                q: "What is the physical and chemical classification of the nucleoplasm (karyoplasm) matrix?",
+                options: [
+                    "A low-viscosity, simple aqueous electrolyte fluid",
+                    "A highly viscous, transparent, homogeneous, semifluid, colloidal matrix",
+                    "A rigid, crystalline protein meshwork",
+                    "An emulsion of hydrophobic lipids and steroid molecules"
+                ],
+                // correct index 1 (B): (1 + 13) * 3 = 42
+                safeKey: 42,
+                exp: "According to Sir Jawad's notes, the nucleoplasm (or karyoplasm) is defined as a highly viscous, transparent, homogeneous, semifluid, colloidal matrix."
+            },
+            {
+                id: 14,
+                topic: "Nucleoplasm Constituents",
+                q: "The nucleoplasm houses many vital biochemical entities. Which of the following is NOT naturally expected to function as a free constituent of the nucleoplasm?",
+                options: [
+                    "Free nucleotides and inorganic ions",
+                    "Enzymes such as DNA and RNA polymerases",
+                    "Fully completed 80S translation complexes making secretory proteins",
+                    "Histone and non-histone proteins"
+                ],
+                // correct index 2 (C): (2 + 13) * 3 = 45
+                safeKey: 45,
+                exp: "Translation (protein synthesis) by 80S ribosomes occurs in the cytoplasm, not freely inside the nucleoplasmic matrix."
+            },
+            {
+                id: 15,
+                topic: "Functions of Nucleoplasm",
+                q: "Which of the following is a primary physiological function attributed to the nucleoplasm?",
+                options: [
+                    "It synthesizes structural lipids to enlarge the outer cell membrane",
+                    "It provides the medium for nuclear reactions, including DNA replication and transcription",
+                    "It translates mRNAs directly into cytosolic peptide chains",
+                    "It stores digestive enzymes to initiate autophagic breakdown"
+                ],
+                // correct index 1 (B): (1 + 13) * 3 = 42
+                safeKey: 42,
+                exp: "The nucleoplasm provides the critical physical medium for nuclear processes, specifically serving as the site for transcription and DNA replication."
+            },
+            {
+                id: 16,
+                topic: "Nuclear Envelope Specialization",
+                q: "From an evolutionary and developmental perspective, the double-membrane nuclear envelope is classified as a specialized portion of which cellular system?",
+                options: [
+                    "The Golgi complex",
+                    "The Endoplasmic Reticulum (ER)",
+                    "The lysosomal pathway",
+                    "The plasma membrane"
+                ],
+                // correct index 1 (B): (1 + 13) * 3 = 42
+                safeKey: 42,
+                exp: "The nuclear envelope is structurally continuous with and specialized from the Endoplasmic Reticulum (ER)."
+            },
+            {
+                id: 17,
+                topic: "Inner Nuclear Membrane Association",
+                q: "The nucleoplasmic face of the inner nuclear membrane associates with specific proteins that allow it to bind to which structures?",
+                options: [
+                    "Cytosolic ribosomes and microtubule fibers",
+                    "The nuclear lamina and chromatin threads",
+                    "The nucleolar organizer region and Golgi cisternae",
+                    "Mitochondrial outer membranes"
+                ],
+                // correct index 1 (B): (1 + 13) * 3 = 42
+                safeKey: 42,
+                exp: "The inner nuclear membrane is characterized by linking directly to the underlying nuclear lamina network and anchoring chromatin fibers."
+            },
+            {
+                id: 18,
+                topic: "Lipid Bilayers count",
+                q: "A student counts the individual lipid bilayers wrapping the nucleus. How many total lipid bilayers (parallel membranes) make up the nuclear envelope?",
+                options: [
+                    "One lipid bilayer",
+                    "Two lipid bilayers",
+                    "Three lipid bilayers",
+                    "Four lipid bilayers"
+                ],
+                // correct index 1 (B): (1 + 13) * 3 = 42
+                safeKey: 42,
+                exp: "The nuclear envelope is a double-membrane system, meaning it contains two parallel lipid bilayers separated by the perinuclear space."
+            },
+            {
+                id: 19,
+                topic: "Nuclear Lamina Composition",
+                q: "What class of structural cytoskeletal proteins compose the nuclear lamina matrix located beneath the inner nuclear membrane?",
+                options: [
+                    "Actin microfilaments",
+                    "Lamins (Intermediate filament proteins)",
+                    "Tubulin dimers (Microtubules)",
+                    "Collagen and elastin matrix proteins"
+                ],
+                // correct index 1 (B): (1 + 13) * 3 = 42
+                safeKey: 42,
+                exp: "The nuclear lamina is composed of lamins (Lamin A, B, and C), which belong to the intermediate filament class of cytoskeletal proteins."
+            },
+            {
+                id: 20,
+                topic: "Nuclear Lamina Primary Functions",
+                q: "Which of the following describes the complete set of primary functions served by the nuclear lamina?",
+                options: [
+                    "Translates ribosomal subunits and synthesizes ATP",
+                    "Maintains nuclear shape, anchors chromatin, supports the envelope, and assists in replication and division",
+                    "Synthesizes nuclear membrane lipids and exports ribosomal proteins",
+                    "Generates raw nucleotides and degrades damaged nuclear proteins"
+                ],
+                // correct index 1 (B): (1 + 13) * 3 = 42
+                safeKey: 42,
+                exp: "The nuclear lamina maintains nuclear shape, anchors chromatin, supports the envelope structure, and helps regulate replication and division mechanics."
+            },
+            {
+                id: 21,
+                topic: "Envelope Reassembly Phase",
+                q: "During mitosis, when the dividing cell undergoes Telophase, what biochemical event allows the nuclear envelope to reassemble correctly?",
+                options: [
+                    "Phosphorylation of lamins by active mitotic kinases",
+                    "Dephosphorylation of lamins",
+                    "Methylation of histone complexes",
+                    "Dehydration of the nucleoplasm matrix"
+                ],
+                // correct index 1 (B): (1 + 13) * 3 = 42
+                safeKey: 42,
+                exp: "While phosphorylation by kinases breaks down the lamina during Prophase, dephosphorylation of lamins allows the nuclear envelope to reassemble during Telophase."
+            },
+            {
+                id: 22,
+                topic: "Components Suspension",
+                q: "Which of the following structures remain suspended directly inside the fluid matrix of the nucleoplasm?",
+                options: [
+                    "Ribosomes and Golgi enzymes",
+                    "Chromatin threads and the nucleolus (or nucleoli)",
+                    "Lamin filaments and outer membrane pores",
+                    "Lysosomal enzymes and centrioles"
+                ],
+                // correct index 1 (B): (1 + 13) * 3 = 42
+                safeKey: 42,
+                exp: "The major nuclear structures, chromatin threads and the nucleolus/nucleoli, remain suspended inside the nucleoplasm matrix."
+            },
+            {
+                id: 23,
+                topic: "Pore Basic Role",
+                q: "What is the primary general function performed by the nuclear pores embedded in the nuclear envelope?",
+                options: [
+                    "They synthesize ribosomal subunits directly",
+                    "They regulate the exchange of materials between the nucleus and the cytoplasm",
+                    "They bind to spindle fibers during metaphase alignment",
+                    "They phosphorylate lamin proteins during prophase onset"
+                ],
+                // correct index 1 (B): (1 + 13) * 3 = 42
+                safeKey: 42,
+                exp: "The fundamental role of nuclear pores is to regulate the exchange of materials (such as RNAs, proteins, and ions) between the nucleus and cytoplasm."
+            },
+            {
+                id: 24,
+                topic: "Nuclear Pore Proteins",
+                q: "The nuclear pores are composed of a large family of specific proteins. What is the collective name given to these proteins?",
+                options: [
+                    "Lamins",
+                    "Nucleophorins",
+                    "Histones",
+                    "Emerins"
+                ],
+                // correct index 1 (B): (1 + 13) * 3 = 42
+                safeKey: 42,
+                exp: "The structural and functional proteins that make up the nuclear pore channels are called nucleoporins."
+            },
+            {
+                id: 25,
+                topic: "Nucleoplasm Synthesis Support",
+                q: "The nucleoplasm serves as the site for transcription and DNA replication. What enzymes must remain suspended in it to facilitate these two reactions?",
+                options: [
+                    "Proteases and nucleases",
+                    "DNA polymerase and RNA polymerase",
+                    "Amylase and lipase",
+                    "Dehydrogenases and kinases"
+                ],
+                // correct index 1 (B): (1 + 13) * 3 = 42
+                safeKey: 42,
+                exp: "To facilitate transcription and replication, DNA polymerase and RNA polymerase are key enzymes housed directly within the nucleoplasm."
+            },
+            {
+                id: 26,
+                topic: "Nucleoli Membrane Characteristics",
+                q: "The nucleolus (nucleoli) is a highly prominent sub-nuclear structure. What is its membrane-bound characteristic?",
+                options: [
+                    "It is wrapped by a single lipid bilayer",
+                    "It is completely non-membrane-bound (membrane-less)",
+                    "It is wrapped by a double lipid bilayer continuous with the ER",
+                    "It is bound by a porous protein shell called the lamina"
+                ],
+                // correct index 1 (B): (1 + 13) * 3 = 42
+                safeKey: 42,
+                exp: "The nucleolus is a non-membrane-bound structure that forms a dense region inside the nucleoplasm dedicated to ribosomal RNA synthesis."
+            },
+            {
+                id: 27,
+                topic: "Chromatin Definition",
+                q: "Chromatin is suspended inside the nucleoplasm. What are the primary molecular constituents that make up chromatin?",
+                options: [
+                    "rRNA and cytosolic proteins",
+                    "DNA and proteins (such as histones)",
+                    "mRNA and lipid membranes",
+                    "tRNA and free nucleotides"
+                ],
+                // correct index 1 (B): (1 + 13) * 3 = 42
+                safeKey: 42,
+                exp: "Chromatin is a complex of DNA and structural proteins (like histones) that condenses into chromosomes during eukaryotic cell division."
+            },
+            {
+                id: 28,
+                topic: "Active Transport energy currency",
+                q: "While passive diffusion is automatic, active macromolecular transport through the nuclear pores is highly selective and relies directly on which energy molecule?",
+                options: [
+                    "ATP",
+                    "GTP",
+                    "NADH",
+                    "FADH<sub>2</sub>"
+                ],
+                // correct index 1 (B): (1 + 13) * 3 = 42
+                safeKey: 42,
+                exp: "Active transport across the nuclear pore complex is coupled to the hydrolysis of GTP by the small GTPase Ran."
+            },
+            {
+                id: 29,
+                topic: "Lamin types",
+                q: "Which of the following intermediate filament proteins are specifically identified as composing the intermediate filament mesh of the nuclear lamina?",
+                options: [
+                    "Keratin and Vimentin",
+                    "Lamin A, Lamin B, and Lamin C",
+                    "Actin and Tubulin",
+                    "Laminin-1 and Laminin-5"
+                ],
+                // correct index 1 (B): (1 + 13) * 3 = 42
+                safeKey: 42,
+                exp: "The intermediate filaments of the nuclear lamina are formed from Lamin A, Lamin B, and Lamin C. Do not confuse them with extracellular laminins."
+            },
+            {
+                id: 30,
+                topic: "Breakdown Drivers",
+                q: "Nuclear envelope breakdown is an essential step of somatic cell division in eukaryotes. This breakdown is driven mostly by phosphorylation carried out by which molecular group?",
+                options: [
+                    "Acid phosphatases",
+                    "Mitotic kinases",
+                    "DNA polymerases",
+                    "Ribosomal translation proteins"
+                ],
+                // correct index 1 (B): (1 + 13) * 3 = 42
+                safeKey: 42,
+                exp: "Nuclear envelope breakdown is chemically driven mostly by phosphorylation events catalyzed by mitotic kinases at the onset of Prophase."
+            }
+        ];
+
+        // State variables
+        let currentQuestionIdx = 0;
+        let userAnswers = Array(30).fill(null); // stores index of selected option
+        let questionVisited = Array(30).fill(false);
+        let skippedQuestions = Array(30).fill(false);
+        let timeRemaining = 25 * 60; // 25 minutes in seconds
+        let timerInterval = null;
+        let soundEnabled = true;
+        let studentName = "";
+        let fatherName = "";
+
+        // Web Audio Synthesizer (Zero external dependencies)
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSynthSound(type) {
+            if (!soundEnabled) return;
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'click') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.1);
+                    gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.1);
+                } else if (type === 'success') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                    osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+                    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.3);
+                } else if (type === 'fail') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(180, audioCtx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(100, audioCtx.currentTime + 0.25);
+                    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.3);
+                }
+            } catch (e) {
+                console.log("Audio contextual restriction or issue in synthesis", e);
+            }
+        }
+
+        // Particle System Background
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function initParticles() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            particles = [];
+            for (let i = 0; i < 50; i++) {
+                particles.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    radius: Math.random() * 2 + 1,
+                    speedX: (Math.random() - 0.5) * 0.4,
+                    speedY: (Math.random() - 0.5) * 0.4,
+                    color: Math.random() > 0.5 ? 'rgba(6, 182, 212, 0.3)' : 'rgba(37, 99, 235, 0.2)'
+                });
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+                p.x += p.speedX;
+                p.y += p.speedY;
+                if (p.x < 0 || p.x > canvas.width) p.speedX *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.speedY *= -1;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                ctx.fillStyle = p.color;
+                ctx.fill();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        window.addEventListener('resize', initParticles);
+        initParticles();
+        animateParticles();
+
+        // Theme Toggle
+        function toggleTheme() {
+            playSynthSound('click');
+            const docClass = document.documentElement.classList;
+            if (docClass.contains('light')) {
+                docClass.remove('light');
+                document.body.classList.add('luxury-gradient');
+                document.body.classList.remove('brandLightBg', 'text-slate-900');
+                document.body.classList.add('text-slate-100');
+                document.getElementById('themeIcon').innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M14 12a2 2 0 11-4 0 2 2 0 014 0z" />`;
+            } else {
+                docClass.add('light');
+                document.body.classList.remove('luxury-gradient');
+                document.body.classList.add('brandLightBg', 'text-slate-900');
+                document.body.classList.remove('text-slate-100');
+                document.getElementById('themeIcon').innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />`;
+            }
+        }
+
+        // Sound Toggle
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const soundIcon = document.getElementById('soundIcon');
+            if (soundEnabled) {
+                soundIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />`;
+                playSynthSound('click');
+            } else {
+                soundIcon.innerHTML = `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zm14-5.657l-4 4m0-4l4 4" />`;
+            }
+        }
+
+        // Start Quiz Trigger
+        function startQuiz() {
+            studentName = document.getElementById('studentName').value.trim();
+            fatherName = document.getElementById('fatherName').value.trim();
+            
+            if (!studentName || !fatherName) {
+                alert("Please fill in both fields to continue.");
+                return;
+            }
+
+            // Play starting visual cue
+            playSynthSound('success');
+            
+            // Set displays
+            document.getElementById('displayStudentName').innerText = studentName;
+            document.getElementById('displayFatherName').innerText = "Father's Name: " + fatherName;
+
+            // Transition Screens
+            document.getElementById('welcomeScreen').classList.add('hidden');
+            document.getElementById('quizScreen').classList.remove('hidden');
+
+            // Initialize Grid map
+            renderGridMap();
+            loadQuestion(0);
+
+            // Start Timer
+            startTimer();
+        }
+
+        // Timer Mechanics
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                if (timeRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    autoSubmitQuiz();
+                } else {
+                    timeRemaining--;
+                    const mins = Math.floor(timeRemaining / 60).toString().padStart(2, '0');
+                    const secs = (timeRemaining % 60).toString().padStart(2, '0');
+                    document.getElementById('timerDisplay').innerText = `${mins}:${secs}`;
+                }
+            }, 1000);
+        }
+
+        // Render Side Navigator Map Grid
+        function renderGridMap() {
+            const gridContainer = document.getElementById('navigatorGrid');
+            gridContainer.innerHTML = '';
+            for (let i = 0; i < 30; i++) {
+                const btn = document.createElement('button');
+                btn.id = `navBtn-${i}`;
+                btn.className = `w-10 h-10 rounded-lg text-xs font-bold transition-all border flex items-center justify-center cursor-pointer `;
+                btn.innerText = i + 1;
+                btn.onclick = () => {
+                    playSynthSound('click');
+                    loadQuestion(i);
+                };
+                updateGridBtnStyle(btn, i);
+                gridContainer.appendChild(btn);
+            }
+        }
+
+        function updateGridBtnStyle(btn, idx) {
+            btn.className = `w-10 h-10 rounded-lg text-xs font-bold transition-all border flex items-center justify-center cursor-pointer `;
+            if (idx === currentQuestionIdx) {
+                // Current
+                btn.className += ` bg-cyan-400/10 border-cyan-400 text-cyan-400 animate-pulse`;
+            } else if (userAnswers[idx] !== null) {
+                // Answered
+                btn.className += ` bg-gradient-to-tr from-cyan-500 to-blue-600 text-white border-transparent`;
+            } else if (skippedQuestions[idx]) {
+                // Skipped
+                btn.className += ` bg-amber-500/15 border-amber-500/40 text-amber-400`;
+            } else {
+                // Unvisited
+                btn.className += ` bg-slate-800/60 border-slate-700/80 text-slate-300 hover:bg-slate-700 light:bg-slate-100 light:border-slate-300 light:text-slate-800 light:hover:bg-slate-200`;
+            }
+        }
+
+        // Load Single MCQ Screen
+        function loadQuestion(idx) {
+            currentQuestionIdx = idx;
+            questionVisited[idx] = true;
+
+            const q = questions[idx];
+
+            // Render topics & question text
+            document.getElementById('questionTopic').innerText = q.topic;
+            document.getElementById('currentQuestionNumber').innerText = idx + 1;
+            document.getElementById('questionText').innerHTML = q.q;
+
+            // Render ProgressBar
+            const progressPercent = ((idx + 1) / 30) * 100;
+            document.getElementById('quizProgressBar').style.width = `${progressPercent}%`;
+
+            // Render options
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            const alphabet = ['A', 'B', 'C', 'D'];
+            q.options.forEach((opt, oIdx) => {
+                const optCard = document.createElement('div');
+                optCard.className = `p-4 rounded-xl border transition-all duration-200 flex items-center justify-between cursor-pointer group `;
+                
+                // Add active state styles
+                if (userAnswers[idx] === oIdx) {
+                    optCard.className += ` bg-gradient-to-r from-cyan-500/25 to-blue-600/25 border-cyan-400 text-cyan-200 light:from-blue-50 light:to-cyan-50 light:border-blue-600 light:text-blue-900 shadow-md shadow-cyan-500/10`;
+                } else {
+                    optCard.className += ` bg-slate-800/40 border-slate-700 hover:border-slate-500 light:bg-slate-50 light:border-slate-200 light:text-slate-800 light:hover:bg-slate-100`;
+                }
+
+                optCard.onclick = () => {
+                    selectOption(oIdx);
+                };
+
+                optCard.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <span class="w-8 h-8 rounded-lg flex items-center justify-center text-xs font-black transition-all ${
+                            userAnswers[idx] === oIdx 
+                            ? 'bg-cyan-500 text-white' 
+                            : 'bg-slate-700 text-slate-300 group-hover:bg-slate-600 light:bg-slate-200 light:text-slate-700'
+                        }">${alphabet[oIdx]}</span>
+                        <span class="text-sm font-semibold">${opt}</span>
+                    </div>
+                    <div class="w-5 h-5 rounded-full border flex items-center justify-center transition-all ${
+                        userAnswers[idx] === oIdx 
+                        ? 'border-cyan-400 bg-cyan-400/20' 
+                        : 'border-slate-600 group-hover:border-slate-400'
+                    }">
+                        ${userAnswers[idx] === oIdx ? '<span class="w-2.5 h-2.5 rounded-full bg-cyan-400"></span>' : ''}
+                    </div>
+                `;
+
+                optionsContainer.appendChild(optCard);
+            });
+
+            // Adjust buttons states
+            document.getElementById('prevBtn').disabled = (idx === 0);
+            
+            // Re-render nav map changes
+            renderGridMap();
+        }
+
+        // Option Selection Mechanics
+        function selectOption(oIdx) {
+            playSynthSound('click');
+            userAnswers[currentQuestionIdx] = oIdx;
+            skippedQuestions[currentQuestionIdx] = false; // Mark as resolved
+            
+            // Reload page locally to show checked visual state
+            loadQuestion(currentQuestionIdx);
+        }
+
+        // Question Skipping Mechanism
+        function skipQuestion() {
+            playSynthSound('click');
+            skippedQuestions[currentQuestionIdx] = true;
+            userAnswers[currentQuestionIdx] = null; // reset answer
+            nextQuestion();
+        }
+
+        // Next Question Button
+        function nextQuestion() {
+            playSynthSound('click');
+            if (currentQuestionIdx < 29) {
+                loadQuestion(currentQuestionIdx + 1);
+            } else {
+                confirmSubmit();
+            }
+        }
+
+        // Previous Question Button
+        function prevQuestion() {
+            playSynthSound('click');
+            if (currentQuestionIdx > 0) {
+                loadQuestion(currentQuestionIdx - 1);
+            }
+        }
+
+        // Confirmation Overlay Dialogue
+        function confirmSubmit() {
+            playSynthSound('click');
+            const totalAttempted = userAnswers.filter(a => a !== null).length;
+            document.getElementById('modalAttemptedCount').innerText = totalAttempted;
+            document.getElementById('confirmSubmitModal').classList.remove('hidden');
+        }
+
+        function closeSubmitModal() {
+            playSynthSound('click');
+            document.getElementById('confirmSubmitModal').classList.add('hidden');
+        }
+
+        // Submit Quiz System
+        function submitQuiz() {
+            clearInterval(timerInterval);
+            document.getElementById('confirmSubmitModal').classList.add('hidden');
+            calculateResults();
+        }
+
+        // Auto submission on timeout
+        function autoSubmitQuiz() {
+            calculateResults();
+        }
+
+        // Calculate Grade, Marks & Obfuscated Answers Checking
+        function calculateResults() {
+            let correctCount = 0;
+            let wrongCount = 0;
+            let skippedCount = 0;
+
+            questions.forEach((q, idx) => {
+                const userChoice = userAnswers[idx];
+                
+                // Decipher the mathematically obfuscated answer safeKey
+                // safeKey = (correctIndex + 13) * 3  => correctIndex = (safeKey / 3) - 13
+                const correctIdx = (q.safeKey / 3) - 13;
+
+                if (userChoice === null) {
+                    skippedCount++;
+                } else if (userChoice === correctIdx) {
+                    correctCount++;
+                } else {
+                    wrongCount++;
+                }
+            });
+
+            const obtained = correctCount; // 1 mark per correct answer
+            const percentage = Math.round((obtained / 30) * 100);
+
+            // Play correct dynamic soundtrack cue
+            if (percentage >= 50) {
+                playSynthSound('success');
+            } else {
+                playSynthSound('fail');
+            }
+
+            // Push state variables into display cards
+            document.getElementById('resStudentName').innerText = studentName;
+            document.getElementById('resFatherName').innerText = fatherName;
+            document.getElementById('resDate').innerText = new Date().toLocaleDateString('en-US', {
+                year: 'numeric', month: 'long', day: 'numeric', hour: '2-digit', minute: '2-digit'
+            });
+
+            document.getElementById('obtainedMarks').innerText = obtained;
+            document.getElementById('resPercentage').innerText = `${percentage}%`;
+            document.getElementById('resCorrect').innerText = correctCount;
+            document.getElementById('resWrong').innerText = wrongCount;
+            document.getElementById('resSkipped').innerText = skippedCount;
+
+            // Handle Circular Score chart animation
+            const circumference = 2 * Math.PI * 40; // 251.2
+            const offset = circumference - (percentage / 100) * circumference;
+            document.getElementById('scoreCircle').style.strokeDashoffset = offset;
+
+            // Verdict text mapping based on percentages
+            let verdict = "";
+            let badge = "";
+            if (percentage >= 90) {
+                verdict = "Exceptional performance! Outstanding conceptual command on cell nucleus biochemistry under Sir Jawad.";
+                badge = "A+ ACELINK";
+            } else if (percentage >= 80) {
+                verdict = "Excellent work. Prepared for competitive medical college MDCAT seats. Revise slight errors.";
+                badge = "A GRADE";
+            } else if (percentage >= 65) {
+                verdict = "Good conceptual baseline. Re-read sections on nuclear lamins and nuclear transport to secure full marks.";
+                badge = "B GRADE";
+            } else if (percentage >= 50) {
+                verdict = "Satisfactory progress. Needs targeted revision of karyoplasm matrix cofactors and cell cycle changes.";
+                badge = "PASSING";
+            } else {
+                verdict = "Requires academic revision. Re-study the Nuclear envelope components and active import/export mechanisms.";
+                badge = "ACADEMIC REVIEW";
+            }
+
+            document.getElementById('verdictText').innerText = verdict;
+            document.getElementById('badgeDisplay').innerText = badge;
+
+            // Map variables inside print certificate elements
+            document.getElementById('printStudentName').innerText = studentName;
+            document.getElementById('printFatherName').innerText = fatherName;
+            document.getElementById('printCorrect').innerText = correctCount;
+            document.getElementById('printWrong').innerText = wrongCount;
+            document.getElementById('printSkipped').innerText = skippedCount;
+            document.getElementById('printPercentage').innerText = `${percentage}%`;
+
+            // Transition main panels
+            document.getElementById('quizScreen').classList.add('hidden');
+            document.getElementById('resultsScreen').classList.remove('hidden');
+
+            // Render Review Cards
+            renderReviewSection();
+        }
+
+        // Render detailed Question Review Area
+        function renderReviewSection() {
+            const reviewContainer = document.getElementById('reviewContainer');
+            reviewContainer.innerHTML = '';
+
+            const alphabet = ['A', 'B', 'C', 'D'];
+
+            questions.forEach((q, idx) => {
+                const userChoice = userAnswers[idx];
+                const correctIdx = (q.safeKey / 3) - 13;
+                const isCorrect = (userChoice === correctIdx);
+
+                const reviewCard = document.createElement('div');
+                reviewCard.className = `p-6 rounded-2xl glass-card transition-all light:bg-white border-l-8 ${
+                    userChoice === null 
+                    ? 'border-l-amber-500/70 border-slate-800' 
+                    : isCorrect 
+                    ? 'border-l-green-500/70 border-slate-800' 
+                    : 'border-l-red-500/70 border-slate-800'
+                }`;
+
+                let optionsHTML = '';
+                q.options.forEach((opt, oIdx) => {
+                    let optStyle = "bg-slate-800/40 border-slate-700/80 light:bg-slate-50 light:border-slate-200";
+                    let prefixStyle = "bg-slate-700 text-slate-300 light:bg-slate-200 light:text-slate-700";
+
+                    // Styling based on correct / user choice
+                    if (oIdx === correctIdx) {
+                        // Mark correct option Green
+                        optStyle = "bg-green-500/15 border-green-500 text-green-200 light:bg-green-50 light:text-green-900";
+                        prefixStyle = "bg-green-500 text-white";
+                    } else if (oIdx === userChoice && !isCorrect) {
+                        // Mark users incorrect selection Red
+                        optStyle = "bg-red-500/15 border-red-500 text-red-200 light:bg-red-50 light:text-red-900";
+                        prefixStyle = "bg-red-500 text-white";
+                    }
+
+                    optionsHTML += `
+                        <div class="p-3 rounded-lg border flex items-center justify-between ${optStyle}">
+                            <div class="flex items-center space-x-3">
+                                <span class="w-6 h-6 rounded flex items-center justify-center text-xs font-bold ${prefixStyle}">${alphabet[oIdx]}</span>
+                                <span class="text-xs font-semibold">${opt}</span>
+                            </div>
+                            ${oIdx === correctIdx 
+                                ? '<span class="text-[10px] bg-green-500/20 text-green-400 px-2 py-0.5 rounded-full font-bold">CORRECT KEY</span>' 
+                                : oIdx === userChoice 
+                                ? '<span class="text-[10px] bg-red-500/20 text-red-400 px-2 py-0.5 rounded-full font-bold">YOUR CHOICE</span>' 
+                                : ''
+                            }
+                        </div>
+                    `;
+                });
+
+                reviewCard.innerHTML = `
+                    <div class="flex justify-between items-center border-b border-slate-800/50 pb-3 mb-4 light:border-slate-200">
+                        <span class="text-xs font-bold text-cyan-400 uppercase tracking-widest light:text-blue-600">Question ${idx + 1} &bull; ${q.topic}</span>
+                        ${userChoice === null 
+                            ? '<span class="text-xs text-amber-400 font-bold bg-amber-500/10 px-2.5 py-1 rounded-full">Skipped</span>' 
+                            : isCorrect 
+                            ? '<span class="text-xs text-green-400 font-bold bg-green-500/10 px-2.5 py-1 rounded-full">Correct (+1)</span>' 
+                            : '<span class="text-xs text-red-400 font-bold bg-red-500/10 px-2.5 py-1 rounded-full">Incorrect</span>'
+                        }
+                    </div>
+
+                    <h4 class="text-sm font-bold text-slate-100 mb-4 leading-relaxed light:text-slate-800">${q.q}</h4>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mb-4">
+                        ${optionsHTML}
+                    </div>
+
+                    <div class="p-4 bg-slate-900/60 rounded-xl border border-slate-800 text-xs text-slate-300 space-y-1.5 light:bg-slate-50 light:border-slate-200 light:text-slate-700">
+                        <strong class="text-cyan-400 font-bold tracking-wider uppercase light:text-blue-600 block">Explanation:</strong>
+                        <p>${q.exp}</p>
+                    </div>
+                `;
+
+                reviewContainer.appendChild(reviewCard);
+            });
+        }
+
+        // Anti-Copy & Exam Security measures
+        document.addEventListener('contextmenu', event => event.preventDefault());
+        document.addEventListener('keydown', event => {
+            if (event.ctrlKey && (event.key === 'c' || event.key === 'u' || event.key === 'i' || event.key === 'j')) {
+                event.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
